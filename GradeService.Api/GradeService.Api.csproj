@@ -10,4 +10,15 @@
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.9" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Controllers\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GradeService.Application\GradeService.Application.csproj" />
+    <ProjectReference Include="..\GradeService.Domain\GradeService.Domain.csproj" />
+    <ProjectReference Include="..\GradeService.Infrastructure\GradeService.Infrastructure.csproj" />
+    <ProjectReference Include="..\GradeService.Persistence\GradeService.Persistence.csproj" />
+  </ItemGroup>
+
 </Project>

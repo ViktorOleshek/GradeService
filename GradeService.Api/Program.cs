@@ -1,10 +1,22 @@
+using GradeService.Api.Extensions;
+using GradeService.Application.Extensions;
+using GradeService.Infrastructure.Extensions;
+using GradeService.Persistence.Extensions;
+
 var builder = WebApplication.CreateBuilder(args);
+var services = builder.Services;
+var configuration = builder.Configuration;
 
 // Add services to the container.
 
-builder.Services.AddControllers();
+services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+services.AddOpenApi();
+
+services.AddPersistence()
+        .AddInfrastructure(configuration)
+        .AddApplication()
+        .AddApi();
 
 var app = builder.Build();
 
