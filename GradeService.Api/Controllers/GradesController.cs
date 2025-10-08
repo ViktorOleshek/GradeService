@@ -1,0 +1,70 @@
+using Microsoft.AspNetCore.Mvc;
+using MediatR;
+using GradeService.Application.Commands.AddGrade;
+using GradeService.Application.Commands.UpdateGrade;
+using GradeService.Application.Commands.DeleteGrade;
+using GradeService.Application.Queries.GetGradeById;
+using GradeService.Application.Queries.GetStudentGrades;
+using GradeService.Application.Queries.GetCourseGrades;
+using GradeService.Domain.Entities;
+
+namespace GradeService.Api.Controllers;
+
+[ApiController]
+[Route("api/grades")]
+public class GradesController : ControllerBase
+{
+    private readonly IMediator _mediator;
+    public GradesController(IMediator mediator) => _mediator = mediator;
+
+    public record AddGradeRequest(int TeacherUserId, int StudentId, int CourseId, decimal Value);
+    public record UpdateGradeRequest(int TeacherUserId, decimal NewValue);
+
+    [HttpPost]
+    public async Task<ActionResult<int>> Add([FromBody] AddGradeRequest req, CancellationToken ct)
+    {
+        var result = await _mediator.Send(new AddGradeCommand(req.TeacherUserId, req.StudentId, req.CourseId, req.Value), ct);
+        if (result.IsFailed) return Forbid(result.Errors.First().Message);
+        return Ok(result.Value);
+    }
+
+    [HttpPut("{id}")]
+    public async Task<ActionResult> Update([FromRoute] int id, [FromBody] UpdateGradeRequest req, CancellationToken ct)
+    {
+        var result = await _mediator.Send(new UpdateGradeCommand(req.TeacherUserId, id, req.NewValue), ct);
+        if (result.IsFailed) return Forbid(result.Errors.First().Message);
+        return NoContent();
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<ActionResult> Delete([FromRoute] int id, [FromQuery] int teacherUserId, CancellationToken ct)
+    {
+        var result = await _mediator.Send(new DeleteGradeCommand(teacherUserId, id), ct);
+        if (result.IsFailed) return Forbid(result.Errors.First().Message);
+        return NoContent();
+    }
+
+    [HttpGet("{id}")]
+    public async Task<ActionResult<Grade>> GetById([FromRoute] int id, CancellationToken ct)
+    {
+        var result = await _mediator.Send(new GetGradeByIdQuery(id), ct);
+        if (result.IsFailed) return NotFound(result.Errors.First().Message);
+        return Ok(result.Value);
+    }
+
+    [HttpGet("student/{studentId}")]
+    public async Task<ActionResult<IReadOnlyList<Grade>>> GetStudentGrades([FromRoute] int studentId, CancellationToken ct)
+    {
+        var result = await _mediator.Send(new GetStudentGradesQuery(studentId), ct);
+        return Ok(result.ValueOrDefault);
+    }
+
+    [HttpGet("course/{courseId}")]
+    public async Task<ActionResult<IReadOnlyList<Grade>>> GetCourseGrades([FromRoute] int courseId, CancellationToken ct)
+    {
+        var result = await _mediator.Send(new GetCourseGradesQuery(courseId), ct);
+        return Ok(result.ValueOrDefault);
+    }
+}
+
+
