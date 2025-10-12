@@ -1,4 +1,8 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using GradeService.Domain.Abstraction.Services;
+using GradeService.Domain.Options;
+using GradeService.Infrastructure.Services;
+using GradeService.Infrastructure.Services.Stubs;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace GradeService.Infrastructure.Extensions;
@@ -10,9 +14,13 @@ public static class ServiceCollectionExtensions
         IConfiguration configuration)
     {
         //services.Configure<DatabaseOptions>(configuration.GetSection(DatabaseOptions.SectionName));
-        //_ = services.BuildServiceProvider().GetRequiredService<IOptions<DatabaseOptions>>();
-        //services.AddSingleton<ICourseGrpcClient, Stubs.CourseGrpcClientStub>();
-        //services.AddSingleton<IUserGrpcClient, Stubs.UserGrpcClientStub>();
+
+        services.AddSingleton<ICourseGrpcClient, CourseGrpcClientStub>();
+        services.AddSingleton<IUserGrpcClient, UserGrpcClientStub>();
+
+        services.Configure<RabbitMQSettings>(configuration.GetSection("RabbitMQ"));
+        services.AddScoped<INotificationPublisher, NotificationPublisher>();
+
         return services;
     }
 }
