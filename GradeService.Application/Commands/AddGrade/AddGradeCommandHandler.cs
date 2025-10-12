@@ -43,7 +43,6 @@ public class AddGradeCommandHandler : IRequestHandler<AddGradeCommand, Result<in
         await _uow.Grades.AddAsync(grade, cancellationToken);
         await _uow.SaveChangesAsync(cancellationToken);
 
-        // Send notification about new grade
         try
         {
             var course = await _courses.GetCourseByIdAsync(request.CourseId, cancellationToken);

@@ -49,7 +49,7 @@ public class NotificationPublisher : INotificationPublisher, IDisposable
             // Declare exchange
             await _channel.ExchangeDeclareAsync(
                 exchange: _settings.ExchangeName,
-                type: ExchangeType.Direct,
+                type: ExchangeType.Topic,
                 durable: true);
 
             _initialized = true;
