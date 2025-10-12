@@ -37,6 +37,7 @@ public class UpdateGradeCommandHandler : IRequestHandler<UpdateGradeCommand, Res
         var oldValue = grade.Value;
         grade.Value = request.NewValue;
         grade.UpdatedAtUtc = DateTime.UtcNow;
+        grade.UpdatedBy = request.TeacherUserId;
         _uow.Grades.Update(grade);
         await _uow.SaveChangesAsync(cancellationToken);
 

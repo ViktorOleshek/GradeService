@@ -11,7 +11,9 @@ public class GradeConfiguration : IEntityTypeConfiguration<Grade>
         builder.HasKey(x => x.Id);
         builder.Property(x => x.Value).HasColumnType("int");
         builder.Property(x => x.CreatedAtUtc).IsRequired();
+        builder.Property(x => x.CreatedBy).IsRequired();
         builder.Property(x => x.UpdatedAtUtc);
+        builder.Property(x => x.UpdatedBy);
         builder.HasIndex(x => new { x.StudentId, x.CourseId });
     }
 }

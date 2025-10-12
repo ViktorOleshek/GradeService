@@ -37,7 +37,7 @@ public class AddGradeCommandHandler : IRequestHandler<AddGradeCommand, Result<in
             StudentId = request.StudentId,
             CourseId = request.CourseId,
             Value = request.Value,
-            CreatedAtUtc = DateTime.UtcNow,
+            CreatedBy = request.TeacherUserId,
         };
 
         await _uow.Grades.AddAsync(grade, cancellationToken);
