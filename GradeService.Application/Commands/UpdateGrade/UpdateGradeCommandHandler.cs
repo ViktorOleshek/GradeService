@@ -1,7 +1,7 @@
 using FluentResults;
-using MediatR;
 using GradeService.Domain.Abstraction.Repositories;
 using GradeService.Domain.Abstraction.Services;
+using MediatR;
 
 namespace GradeService.Application.Commands.UpdateGrade;
 

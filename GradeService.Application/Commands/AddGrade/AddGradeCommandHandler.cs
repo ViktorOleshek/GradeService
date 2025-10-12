@@ -1,8 +1,8 @@
 using FluentResults;
-using MediatR;
 using GradeService.Domain.Abstraction.Repositories;
 using GradeService.Domain.Abstraction.Services;
 using GradeService.Domain.Entities;
+using MediatR;
 
 namespace GradeService.Application.Commands.AddGrade;
 
@@ -27,7 +27,7 @@ public class AddGradeCommandHandler : IRequestHandler<AddGradeCommand, Result<in
             StudentId = request.StudentId,
             CourseId = request.CourseId,
             Value = request.Value,
-            CreatedAtUtc = DateTime.UtcNow
+            CreatedAtUtc = DateTime.UtcNow,
         };
 
         await _uow.Grades.AddAsync(grade, cancellationToken);

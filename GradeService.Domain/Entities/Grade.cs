@@ -1,13 +1,9 @@
 namespace GradeService.Domain.Entities;
 
-public class Grade
+public class Grade : BaseEntity<int>
 {
-    public int Id { get; set; }
     public int StudentId { get; set; }
     public int CourseId { get; set; }
-    public decimal Value { get; set; }
-    public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
+    public int Value { get; set; }
     public DateTime? UpdatedAtUtc { get; set; }
 }
-
-

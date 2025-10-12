@@ -1,12 +1,12 @@
-using Microsoft.AspNetCore.Mvc;
-using MediatR;
 using GradeService.Application.Commands.AddGrade;
-using GradeService.Application.Commands.UpdateGrade;
 using GradeService.Application.Commands.DeleteGrade;
+using GradeService.Application.Commands.UpdateGrade;
+using GradeService.Application.Queries.GetCourseGrades;
 using GradeService.Application.Queries.GetGradeById;
 using GradeService.Application.Queries.GetStudentGrades;
-using GradeService.Application.Queries.GetCourseGrades;
 using GradeService.Domain.Entities;
+using MediatR;
+using Microsoft.AspNetCore.Mvc;
 
 namespace GradeService.Api.Controllers;
 
@@ -17,8 +17,8 @@ public class GradesController : ControllerBase
     private readonly IMediator _mediator;
     public GradesController(IMediator mediator) => _mediator = mediator;
 
-    public record AddGradeRequest(int TeacherUserId, int StudentId, int CourseId, decimal Value);
-    public record UpdateGradeRequest(int TeacherUserId, decimal NewValue);
+    public record AddGradeRequest(int TeacherUserId, int StudentId, int CourseId, int Value);
+    public record UpdateGradeRequest(int TeacherUserId, int NewValue);
 
     [HttpPost]
     public async Task<ActionResult<int>> Add([FromBody] AddGradeRequest req, CancellationToken ct)
