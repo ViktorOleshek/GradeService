@@ -46,7 +46,6 @@ public class NotificationPublisher : INotificationPublisher, IDisposable
             _connection = await factory.CreateConnectionAsync();
             _channel = await _connection.CreateChannelAsync();
 
-            // Declare exchange
             await _channel.ExchangeDeclareAsync(
                 exchange: _settings.ExchangeName,
                 type: ExchangeType.Topic,

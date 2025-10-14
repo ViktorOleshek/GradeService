@@ -18,6 +18,7 @@ public static class ServiceCollectionExtensions
         }
 
         services.AddScoped<IGradeRepository, GradeRepository>();
+        services.AddScoped<IOutboxMessageRepository, OutboxMessageRepository>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         return services;
     }

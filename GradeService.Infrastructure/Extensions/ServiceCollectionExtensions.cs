@@ -20,6 +20,8 @@ public static class ServiceCollectionExtensions
 
         services.Configure<RabbitMQSettings>(configuration.GetSection("RabbitMQ"));
         services.AddScoped<INotificationPublisher, NotificationPublisher>();
+        services.AddScoped<IOutboxMessagePublisher, OutboxMessagePublisher>();
+        services.AddHostedService<OutboxMessageProcessor>();
 
         return services;
     }

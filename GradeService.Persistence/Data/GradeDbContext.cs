@@ -9,6 +9,7 @@ public class GradeDbContext : DbContext
     public GradeDbContext(DbContextOptions<GradeDbContext> options) : base(options) { }
 
     public DbSet<Grade> Grades => Set<Grade>();
+    public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
