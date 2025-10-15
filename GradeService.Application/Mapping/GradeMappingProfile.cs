@@ -2,7 +2,6 @@ using AutoMapper;
 using GradeService.Application.Commands.AddGrade;
 using GradeService.Application.Commands.UpdateGrade;
 using GradeService.Domain.Entities;
-using GradeService.Domain.Models;
 
 namespace GradeService.Application.Mapping;
 

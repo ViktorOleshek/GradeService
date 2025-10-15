@@ -1,11 +1,12 @@
 using FluentResults;
-using MediatR;
 using GradeService.Domain.Abstraction.Repositories;
 using GradeService.Domain.Entities;
+using MediatR;
 
 namespace GradeService.Application.Queries.GetStudentGrades;
 
-public class GetStudentGradesQueryHandler : IRequestHandler<GetStudentGradesQuery, Result<IReadOnlyList<Grade>>>
+public class GetStudentGradesQueryHandler
+    : IRequestHandler<GetStudentGradesQuery, Result<IReadOnlyList<Grade>>>
 {
     private readonly IGradeRepository _grades;
 
@@ -20,5 +21,3 @@ public class GetStudentGradesQueryHandler : IRequestHandler<GetStudentGradesQuer
         return Result.Ok(list);
     }
 }
-
-

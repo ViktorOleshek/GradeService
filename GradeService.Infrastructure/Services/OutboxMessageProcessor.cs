@@ -68,7 +68,7 @@ public class OutboxMessageProcessor : BackgroundService
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Failed to process outbox message {MessageId}", message.Id);
-                
+
                 if (message.RetryCount >= MaxRetryCount)
                 {
                     await uow.OutboxMessages.MarkAsFailedAsync(message.Id, ex.Message, cancellationToken);
@@ -77,16 +77,16 @@ public class OutboxMessageProcessor : BackgroundService
                 {
                     await uow.OutboxMessages.IncrementRetryCountAsync(message.Id, cancellationToken);
                 }
-                
+
                 await uow.SaveChangesAsync(cancellationToken);
             }
         }
     }
 
     private async Task ProcessMessageAsync(
-        OutboxMessage message, 
-        IUnitOfWork uow, 
-        INotificationPublisher notificationPublisher, 
+        OutboxMessage message,
+        IUnitOfWork uow,
+        INotificationPublisher notificationPublisher,
         CancellationToken cancellationToken)
     {
         await uow.OutboxMessages.MarkAsProcessingAsync(message.Id, cancellationToken);

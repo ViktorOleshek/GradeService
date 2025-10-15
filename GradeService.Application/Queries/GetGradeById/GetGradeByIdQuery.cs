@@ -1,6 +1,6 @@
 using FluentResults;
-using MediatR;
 using GradeService.Domain.Entities;
+using MediatR;
 
 namespace GradeService.Application.Queries.GetGradeById;
 

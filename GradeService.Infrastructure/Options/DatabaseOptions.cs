@@ -2,6 +2,6 @@ namespace GradeService.Infrastructure.Options;
 
 public class DatabaseOptions
 {
-	public const string SectionName = "Database";
-	public string? ConnectionString { get; set; }
+    public const string SectionName = "Database";
+    public string? ConnectionString { get; set; }
 }
