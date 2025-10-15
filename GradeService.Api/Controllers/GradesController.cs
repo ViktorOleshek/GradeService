@@ -29,42 +29,42 @@ public class GradesController : ControllerBase
         [Range(1, 100)] int NewValue);
 
     [HttpPost]
-    [ProducesResponseType(typeof(int), StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult<int>> Add([FromBody] AddGradeRequest req, CancellationToken ct)
     {
         var result = await _mediator.Send(new AddGradeCommand(req.TeacherUserId, req.StudentId, req.CourseId, req.Value), ct);
-        if (result.IsFailed) return Forbid(result.Errors.First().Message);
+        if (result.IsFailed)
+            return BadRequest(result.Errors.First().Message);
+
         return Ok(result.Value);
     }
 
     [HttpPut("{id}")]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
-    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult> Update([FromRoute] int id, [FromBody] UpdateGradeRequest req, CancellationToken ct)
     {
         var result = await _mediator.Send(new UpdateGradeCommand(req.TeacherUserId, id, req.NewValue), ct);
-        if (result.IsFailed) return Forbid(result.Errors.First().Message);
+        if (result.IsFailed)
+            return BadRequest(result.Errors.First().Message);
+
         return NoContent();
     }
 
     [HttpDelete("{id}")]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
-    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult> Delete([FromRoute] int id, [FromQuery] int teacherUserId, CancellationToken ct)
     {
         var result = await _mediator.Send(new DeleteGradeCommand(teacherUserId, id), ct);
-        if (result.IsFailed) return Forbid(result.Errors.First().Message);
+        if (result.IsFailed)
+            return BadRequest(result.Errors.First().Message);
+
         return NoContent();
     }
 
     [HttpGet("{id}")]
-    [ProducesResponseType(typeof(Grade), StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<Grade>> GetById([FromRoute] int id, CancellationToken ct)
     {
         var result = await _mediator.Send(new GetGradeByIdQuery(id), ct);
-        if (result.IsFailed) return NotFound(result.Errors.First().Message);
+        if (result.IsFailed)
+            return NotFound(result.Errors.First().Message);
+
         return Ok(result.Value);
     }
 
@@ -84,5 +84,3 @@ public class GradesController : ControllerBase
         return Ok(result.ValueOrDefault);
     }
 }
-
-
