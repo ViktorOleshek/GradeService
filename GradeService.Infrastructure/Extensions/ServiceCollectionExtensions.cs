@@ -17,26 +17,35 @@ public static class ServiceCollectionExtensions
     {
         //services.Configure<DatabaseOptions>(configuration.GetSection(DatabaseOptions.SectionName));
 
-        // Configure gRPC services
         var grpcOptions = configuration.GetSection(GrpcServiceOptions.SectionName).Get<GrpcServiceOptions>()
             ?? new GrpcServiceOptions();
 
         services.Configure<GrpcServiceOptions>(configuration.GetSection(GrpcServiceOptions.SectionName));
 
-        // Register gRPC clients
         services.AddGrpcClient<UserServiceClient>(o =>
         {
             o.Address = new Uri(grpcOptions.UserServiceUrl);
         });
 
         services.AddScoped<IUserGrpcClient, UserGrpcClient>();
-
-        // Keep course client as stub for now
         services.AddSingleton<ICourseGrpcClient, CourseGrpcClientStub>();
 
         services.Configure<RabbitMQSettings>(configuration.GetSection("RabbitMQ"));
         services.AddScoped<INotificationPublisher, NotificationPublisher>();
         services.AddHostedService<OutboxMessageProcessor>();
+
+        AddAdditionalServices(services, configuration);
+
+        return services;
+    }
+
+    private static IServiceCollection AddAdditionalServices(
+        this IServiceCollection services,
+        IConfiguration configuration)
+    {
+        services.AddAutoMapper(typeof(ServiceCollectionExtensions).Assembly);
+
+        services.AddScoped<INotificationService, NotificationService>();
 
         return services;
     }

@@ -13,10 +13,15 @@
     <PackageReference Include="MediatR" Version="12.4.1" />
     <PackageReference Include="FluentResults" Version="3.17.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="AutoMapper" Version="13.0.1" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\GradeService.Domain\GradeService.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Services\" />
   </ItemGroup>
 
 </Project>
