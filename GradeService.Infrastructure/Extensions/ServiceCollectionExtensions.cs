@@ -2,9 +2,10 @@
 using GradeService.Domain.Options;
 using GradeService.Infrastructure.Options;
 using GradeService.Infrastructure.Services;
-using GradeService.Infrastructure.Services.Stubs;
+using GradeService.Infrastructure.Services.GrpcServices;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using static Shared.Protos.Course.CourseService;
 using static Shared.Protos.User.UserService;
 
 namespace GradeService.Infrastructure.Extensions;
@@ -15,38 +16,57 @@ public static class ServiceCollectionExtensions
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        //services.Configure<DatabaseOptions>(configuration.GetSection(DatabaseOptions.SectionName));
+        AddGrpc(services, configuration);
+        AddRabbitMq(services, configuration);
+        AddHostedServices(services);
+        AddAdditionalServices(services);
 
-        var grpcOptions = configuration.GetSection(GrpcServiceOptions.SectionName).Get<GrpcServiceOptions>()
-            ?? new GrpcServiceOptions();
+        return services;
+    }
 
-        services.Configure<GrpcServiceOptions>(configuration.GetSection(GrpcServiceOptions.SectionName));
+    private static void AddGrpc(
+        IServiceCollection services,
+        IConfiguration configuration)
+    {
+        var grpcOptions = configuration
+            .GetSection(GrpcServiceOptions.SectionName)
+            .Get<GrpcServiceOptions>() ?? new GrpcServiceOptions();
+
+        services.Configure<GrpcServiceOptions>(
+            configuration.GetSection(GrpcServiceOptions.SectionName));
 
         services.AddGrpcClient<UserServiceClient>(o =>
         {
             o.Address = new Uri(grpcOptions.UserServiceUrl);
         });
 
+        services.AddGrpcClient<CourseServiceClient>(o =>
+        {
+            o.Address = new Uri(grpcOptions.CourseServiceUrl);
+        });
+
         services.AddScoped<IUserGrpcClient, UserGrpcClient>();
-        services.AddSingleton<ICourseGrpcClient, CourseGrpcClientStub>();
-
-        services.Configure<RabbitMQSettings>(configuration.GetSection("RabbitMQ"));
-        services.AddScoped<INotificationPublisher, NotificationPublisher>();
-        services.AddHostedService<OutboxMessageProcessor>();
-
-        AddAdditionalServices(services, configuration);
-
-        return services;
+        services.AddScoped<ICourseGrpcClient, CourseGrpcClient>();
     }
 
-    private static IServiceCollection AddAdditionalServices(
-        this IServiceCollection services,
+    private static void AddRabbitMq(
+        IServiceCollection services,
         IConfiguration configuration)
     {
+        services.Configure<RabbitMQSettings>(
+            configuration.GetSection(RabbitMQSettings.SectionName));
+
+        services.AddScoped<INotificationPublisher, NotificationPublisher>();
+    }
+
+    private static void AddHostedServices(IServiceCollection services)
+    {
+        services.AddHostedService<OutboxMessageProcessor>();
+    }
+
+    private static void AddAdditionalServices(IServiceCollection services)
+    {
         services.AddAutoMapper(typeof(ServiceCollectionExtensions).Assembly);
-
         services.AddScoped<INotificationService, NotificationService>();
-
-        return services;
     }
 }

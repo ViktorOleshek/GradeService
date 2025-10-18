@@ -26,8 +26,4 @@
 		<ProjectReference Include="..\..\Shared\Shared.Protos\Shared.Protos.csproj" />
 	</ItemGroup>
 
-	<ItemGroup>
-		<Folder Include="Services\Stubs\" />
-	</ItemGroup>
-
 </Project>

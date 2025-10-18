@@ -1,3 +1,4 @@
+using AutoMapper;
 using GradeService.Domain.Abstraction.Services;
 using GradeService.Domain.Entities;
 using GradeService.Domain.Models;

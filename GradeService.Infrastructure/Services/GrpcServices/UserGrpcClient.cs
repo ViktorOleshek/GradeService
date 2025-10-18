@@ -5,7 +5,7 @@ using Microsoft.Extensions.Logging;
 using Shared.Protos.User;
 using static Shared.Protos.User.UserService;
 
-namespace GradeService.Infrastructure.Services;
+namespace GradeService.Infrastructure.Services.GrpcServices;
 
 public class UserGrpcClient : IUserGrpcClient
 {
@@ -66,7 +66,7 @@ public class UserGrpcClient : IUserGrpcClient
                 Id = response.Id,
                 FirstName = ExtractFirstName(response.FullName),
                 LastName = ExtractLastName(response.FullName),
-                Email = response.Email
+                Email = response.Email,
             };
 
             _logger.LogInformation("Successfully retrieved user data for userId: {UserId}", userId);
@@ -102,4 +102,3 @@ public class UserGrpcClient : IUserGrpcClient
         return parts.Length > 1 ? string.Join(" ", parts.Skip(1)) : string.Empty;
     }
 }
-
