@@ -5,12 +5,15 @@ using MediatR;
 
 namespace GradeService.Application.Commands.DeleteGrade;
 
-public class DeleteGradeCommandHandler : IRequestHandler<DeleteGradeCommand, Result>
+public class DeleteGradeCommandHandler
+    : IRequestHandler<DeleteGradeCommand, Result>
 {
     private readonly IUnitOfWork _uow;
     private readonly ICourseGrpcClient _courses;
 
-    public DeleteGradeCommandHandler(IUnitOfWork uow, ICourseGrpcClient courses)
+    public DeleteGradeCommandHandler(
+        IUnitOfWork uow,
+        ICourseGrpcClient courses)
     {
         _uow = uow;
         _courses = courses;
@@ -19,10 +22,16 @@ public class DeleteGradeCommandHandler : IRequestHandler<DeleteGradeCommand, Res
     public async Task<Result> Handle(DeleteGradeCommand request, CancellationToken cancellationToken)
     {
         var grade = await _uow.Grades.GetByIdAsync(request.GradeId, cancellationToken);
-        if (grade is null) return Result.Fail("Grade not found");
+        if (grade is null)
+            return Result.Fail("Grade not found");
 
-        var allowed = await _courses.IsTeacherAssignedToCourseAsync(request.TeacherUserId, grade.CourseId, cancellationToken);
-        if (!allowed) return Result.Fail("Teacher is not assigned to course");
+        var allowed = await _courses.IsTeacherAssignedToCourseAsync(
+            request.TeacherUserId,
+            grade.CourseId,
+            cancellationToken);
+
+        if (!allowed)
+            return Result.Fail("Teacher is not assigned to course");
 
         _uow.Grades.Delete(grade);
         await _uow.SaveChangesAsync(cancellationToken);
@@ -30,5 +39,3 @@ public class DeleteGradeCommandHandler : IRequestHandler<DeleteGradeCommand, Res
         return Result.Ok();
     }
 }
-
-

@@ -8,6 +8,8 @@ public static class ServiceCollectionExtensions
     {
         services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(ServiceCollectionExtensions).Assembly));
 
+        services.AddAutoMapper(typeof(ServiceCollectionExtensions).Assembly);
+
         return services;
     }
 }
