@@ -17,9 +17,6 @@ public class GetAllGradesQueryHandler : IRequestHandler<GetAllGradesQuery, Resul
     public async Task<Result<IReadOnlyList<Grade>>> Handle(GetAllGradesQuery request, CancellationToken cancellationToken)
     {
         var grades = await _grades.GetAllAsync(cancellationToken);
-        if (grades.Count is 0)
-            return Result.Fail("Grade not found");
-        
         return Result.Ok((IReadOnlyList<Grade>)grades);
     }
 }

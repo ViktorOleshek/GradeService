@@ -14,7 +14,7 @@ public class GradeMappingProfile : Profile
             .ForMember(dest => dest.CreatedAtUtc, opt => opt.Ignore())
             .ForMember(dest => dest.UpdatedAtUtc, opt => opt.Ignore())
             .ForMember(dest => dest.UpdatedBy, opt => opt.Ignore())
-            .ForMember(dest => dest.CreatedBy, src => src.MapFrom(x => x.TeacherUserId));
+            .ForMember(dest => dest.CreatedBy, src => src.MapFrom(x => x.CreatedBy));
 
         CreateMap<UpdateGradeCommand, Grade>()
             .ForMember(dest => dest.Id, opt => opt.Ignore())
@@ -23,7 +23,7 @@ public class GradeMappingProfile : Profile
             .ForMember(dest => dest.CreatedAtUtc, opt => opt.Ignore())
             .ForMember(dest => dest.CreatedBy, opt => opt.Ignore())
             .ForMember(dest => dest.UpdatedAtUtc, opt => opt.MapFrom(src => DateTime.UtcNow))
-            .ForMember(dest => dest.UpdatedBy, src => src.MapFrom(x => x.TeacherUserId))
+            .ForMember(dest => dest.UpdatedBy, src => src.MapFrom(x => x.UpdatedBy))
             .ForMember(dest => dest.Value, src => src.MapFrom(x => x.NewValue));
     }
 }

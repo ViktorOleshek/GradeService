@@ -34,7 +34,7 @@ public class AddGradeCommandHandler : IRequestHandler<AddGradeCommand, Result<in
         if (request.UserRole == RoleConstants.Teacher)
         {
             var allowed = await _courses.IsTeacherAssignedToCourseAsync(
-                request.TeacherUserId,
+                request.CreatedBy,
                 request.CourseId,
                 cancellationToken);
 
@@ -46,7 +46,7 @@ public class AddGradeCommandHandler : IRequestHandler<AddGradeCommand, Result<in
 
         var outboxMessage = await _notificationService.CreateGradeNotificationAsync(
             request.StudentId,
-            request.TeacherUserId,
+            request.CreatedBy,
             request.CourseId,
             request.Value,
             null,

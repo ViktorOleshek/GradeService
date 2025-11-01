@@ -10,6 +10,7 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
+using System.Security.Claims;
 
 namespace GradeService.Api.Controllers;
 
@@ -21,13 +22,11 @@ public class GradesController : ControllerBase
     public GradesController(IMediator mediator) => _mediator = mediator;
 
     public record AddGradeRequest(
-        [Required] int TeacherUserId,
         [Required] int StudentId,
         [Required] int CourseId,
         [Range(1, 100)] int Value);
 
     public record UpdateGradeRequest(
-        [Required] int TeacherUserId,
         [Range(1, 100)] int NewValue);
 
     [HttpGet]
@@ -46,8 +45,13 @@ public class GradesController : ControllerBase
     [Authorize(Roles = "Admin,Teacher")]
     public async Task<ActionResult<int>> Add([FromBody] AddGradeRequest req, CancellationToken ct)
     {
+        var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
         var userRole = User.FindFirst("http://schemas.microsoft.com/ws/2008/06/identity/claims/role")?.Value ?? "";
-        var result = await _mediator.Send(new AddGradeCommand(req.TeacherUserId, req.StudentId, req.CourseId, req.Value, userRole), ct);
+        
+        if (!int.TryParse(userId, out var createdBy))
+            return Unauthorized("Invalid user ID in token");
+        
+        var result = await _mediator.Send(new AddGradeCommand(createdBy, req.StudentId, req.CourseId, req.Value, userRole), ct);
         if (result.IsFailed)
             return BadRequest(result.Errors.First().Message);
 
@@ -58,8 +62,13 @@ public class GradesController : ControllerBase
     [Authorize(Roles = "Admin,Teacher")]
     public async Task<ActionResult> Update([FromRoute] int id, [FromBody] UpdateGradeRequest req, CancellationToken ct)
     {
+        var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
         var userRole = User.FindFirst("http://schemas.microsoft.com/ws/2008/06/identity/claims/role")?.Value ?? "";
-        var result = await _mediator.Send(new UpdateGradeCommand(req.TeacherUserId, id, req.NewValue, userRole), ct);
+        
+        if (!int.TryParse(userId, out var updatedBy))
+            return Unauthorized("Invalid user ID in token");
+        
+        var result = await _mediator.Send(new UpdateGradeCommand(updatedBy, id, req.NewValue, userRole), ct);
         if (result.IsFailed)
             return BadRequest(result.Errors.First().Message);
 
@@ -68,10 +77,15 @@ public class GradesController : ControllerBase
 
     [HttpDelete("{id}")]
     [Authorize(Roles = "Admin,Teacher")]
-    public async Task<ActionResult> Delete([FromRoute] int id, [FromQuery] int teacherUserId, CancellationToken ct)
+    public async Task<ActionResult> Delete([FromRoute] int id, CancellationToken ct)
     {
+        var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
         var userRole = User.FindFirst("http://schemas.microsoft.com/ws/2008/06/identity/claims/role")?.Value ?? "";
-        var result = await _mediator.Send(new DeleteGradeCommand(teacherUserId, id, userRole), ct);
+        
+        if (!int.TryParse(userId, out var deletedBy))
+            return Unauthorized("Invalid user ID in token");
+        
+        var result = await _mediator.Send(new DeleteGradeCommand(deletedBy, id, userRole), ct);
         if (result.IsFailed)
             return BadRequest(result.Errors.First().Message);
 
