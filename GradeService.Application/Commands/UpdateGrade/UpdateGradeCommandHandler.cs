@@ -4,6 +4,7 @@ using GradeService.Domain.Abstraction.Repositories;
 using GradeService.Domain.Abstraction.Services;
 using GradeService.Domain.Models;
 using MediatR;
+using Shared.Abstractions.Constants;
 
 namespace GradeService.Application.Commands.UpdateGrade;
 
@@ -32,13 +33,17 @@ public class UpdateGradeCommandHandler : IRequestHandler<UpdateGradeCommand, Res
         if (grade is null)
             return Result.Fail("Grade not found");
 
-        var allowed = await _courses.IsTeacherAssignedToCourseAsync(
-            request.TeacherUserId,
-            grade.CourseId,
-            cancellationToken);
+        // Only Teachers need to be checked if assigned to course. Admins can update grades for any course
+        if (request.UserRole == RoleConstants.Teacher)
+        {
+            var allowed = await _courses.IsTeacherAssignedToCourseAsync(
+                request.TeacherUserId,
+                grade.CourseId,
+                cancellationToken);
 
-        if (!allowed)
-            return Result.Fail("Teacher is not assigned to course");
+            if (!allowed)
+                return Result.Fail("Teacher is not assigned to course");
+        }
 
         var oldValue = grade.Value;
         _mapper.Map(request, grade);

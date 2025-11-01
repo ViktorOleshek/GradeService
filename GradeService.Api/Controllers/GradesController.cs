@@ -46,7 +46,8 @@ public class GradesController : ControllerBase
     [Authorize(Roles = "Admin,Teacher")]
     public async Task<ActionResult<int>> Add([FromBody] AddGradeRequest req, CancellationToken ct)
     {
-        var result = await _mediator.Send(new AddGradeCommand(req.TeacherUserId, req.StudentId, req.CourseId, req.Value), ct);
+        var userRole = User.FindFirst("http://schemas.microsoft.com/ws/2008/06/identity/claims/role")?.Value ?? "";
+        var result = await _mediator.Send(new AddGradeCommand(req.TeacherUserId, req.StudentId, req.CourseId, req.Value, userRole), ct);
         if (result.IsFailed)
             return BadRequest(result.Errors.First().Message);
 
@@ -57,7 +58,8 @@ public class GradesController : ControllerBase
     [Authorize(Roles = "Admin,Teacher")]
     public async Task<ActionResult> Update([FromRoute] int id, [FromBody] UpdateGradeRequest req, CancellationToken ct)
     {
-        var result = await _mediator.Send(new UpdateGradeCommand(req.TeacherUserId, id, req.NewValue), ct);
+        var userRole = User.FindFirst("http://schemas.microsoft.com/ws/2008/06/identity/claims/role")?.Value ?? "";
+        var result = await _mediator.Send(new UpdateGradeCommand(req.TeacherUserId, id, req.NewValue, userRole), ct);
         if (result.IsFailed)
             return BadRequest(result.Errors.First().Message);
 
@@ -68,7 +70,8 @@ public class GradesController : ControllerBase
     [Authorize(Roles = "Admin,Teacher")]
     public async Task<ActionResult> Delete([FromRoute] int id, [FromQuery] int teacherUserId, CancellationToken ct)
     {
-        var result = await _mediator.Send(new DeleteGradeCommand(teacherUserId, id), ct);
+        var userRole = User.FindFirst("http://schemas.microsoft.com/ws/2008/06/identity/claims/role")?.Value ?? "";
+        var result = await _mediator.Send(new DeleteGradeCommand(teacherUserId, id, userRole), ct);
         if (result.IsFailed)
             return BadRequest(result.Errors.First().Message);
 

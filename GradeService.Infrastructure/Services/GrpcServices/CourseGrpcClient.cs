@@ -1,4 +1,4 @@
-﻿using GradeService.Domain.Abstraction.Services;
+using GradeService.Domain.Abstraction.Services;
 using GradeService.Domain.Models;
 using Microsoft.Extensions.Logging;
 using Shared.Protos.Course;
@@ -135,4 +135,5 @@ internal class CourseGrpcClient : ICourseGrpcClient
             return null;
         }
     }
+
 }

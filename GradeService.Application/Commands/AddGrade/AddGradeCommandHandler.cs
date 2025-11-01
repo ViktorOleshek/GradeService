@@ -5,6 +5,7 @@ using GradeService.Domain.Abstraction.Services;
 using GradeService.Domain.Entities;
 using GradeService.Domain.Models;
 using MediatR;
+using Shared.Abstractions.Constants;
 
 namespace GradeService.Application.Commands.AddGrade;
 
@@ -29,13 +30,17 @@ public class AddGradeCommandHandler : IRequestHandler<AddGradeCommand, Result<in
 
     public async Task<Result<int>> Handle(AddGradeCommand request, CancellationToken cancellationToken)
     {
-        var allowed = await _courses.IsTeacherAssignedToCourseAsync(
-            request.TeacherUserId,
-            request.CourseId,
-            cancellationToken);
+        // Only Teachers need to be checked if assigned to course. Admins can add grades to any course
+        if (request.UserRole == RoleConstants.Teacher)
+        {
+            var allowed = await _courses.IsTeacherAssignedToCourseAsync(
+                request.TeacherUserId,
+                request.CourseId,
+                cancellationToken);
 
-        if (!allowed)
-            return Result.Fail("Teacher is not assigned to course");
+            if (!allowed)
+                return Result.Fail("Teacher is not assigned to course");
+        }
 
         var grade = _mapper.Map<Grade>(request);
 
