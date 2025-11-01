@@ -15,6 +15,9 @@ public abstract class BaseRepository<TEntity> : IRepository<TEntity> where TEnti
         DbSet = DbContext.Set<TEntity>();
     }
 
+    public virtual async Task<List<TEntity>> GetAllAsync(CancellationToken cancellationToken = default)
+        => await DbSet.ToListAsync(cancellationToken);
+
     public virtual async Task<TEntity?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
         => await DbSet.FindAsync([id], cancellationToken);
 

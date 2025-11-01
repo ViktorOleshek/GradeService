@@ -1,11 +1,13 @@
 using GradeService.Application.Commands.AddGrade;
 using GradeService.Application.Commands.DeleteGrade;
 using GradeService.Application.Commands.UpdateGrade;
+using GradeService.Application.Queries.GetAllGrades;
 using GradeService.Application.Queries.GetCourseGrades;
 using GradeService.Application.Queries.GetGradeById;
 using GradeService.Application.Queries.GetStudentGrades;
 using GradeService.Domain.Entities;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
 
@@ -28,7 +30,20 @@ public class GradesController : ControllerBase
         [Required] int TeacherUserId,
         [Range(1, 100)] int NewValue);
 
+    [HttpGet]
+    [Authorize]
+    [ProducesResponseType(typeof(IReadOnlyList<Grade>), StatusCodes.Status200OK)]
+    public async Task<ActionResult<IReadOnlyList<Grade>>> GetAll(CancellationToken ct)
+    {
+        var result = await _mediator.Send(new GetAllGradesQuery(), ct);
+        if (result.IsFailed)
+            return BadRequest(result.Errors.First().Message);
+
+        return Ok(result.Value);
+    }
+
     [HttpPost]
+    [Authorize(Roles = "Admin,Teacher")]
     public async Task<ActionResult<int>> Add([FromBody] AddGradeRequest req, CancellationToken ct)
     {
         var result = await _mediator.Send(new AddGradeCommand(req.TeacherUserId, req.StudentId, req.CourseId, req.Value), ct);
@@ -39,6 +54,7 @@ public class GradesController : ControllerBase
     }
 
     [HttpPut("{id}")]
+    [Authorize(Roles = "Admin,Teacher")]
     public async Task<ActionResult> Update([FromRoute] int id, [FromBody] UpdateGradeRequest req, CancellationToken ct)
     {
         var result = await _mediator.Send(new UpdateGradeCommand(req.TeacherUserId, id, req.NewValue), ct);
@@ -49,6 +65,7 @@ public class GradesController : ControllerBase
     }
 
     [HttpDelete("{id}")]
+    [Authorize(Roles = "Admin,Teacher")]
     public async Task<ActionResult> Delete([FromRoute] int id, [FromQuery] int teacherUserId, CancellationToken ct)
     {
         var result = await _mediator.Send(new DeleteGradeCommand(teacherUserId, id), ct);
