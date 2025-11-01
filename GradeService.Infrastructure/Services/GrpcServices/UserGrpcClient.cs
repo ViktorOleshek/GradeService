@@ -40,14 +40,9 @@ public class UserGrpcClient : IUserGrpcClient
 
             return result;
         }
-        catch (RpcException ex)
-        {
-            _logger.LogError(ex, "gRPC error while getting user display names");
-            return new Dictionary<int, string>();
-        }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Unexpected error while getting user display names");
+            _logger.LogError(ex, "Error while getting user display names");
             return new Dictionary<int, string>();
         }
     }
@@ -78,14 +73,9 @@ public class UserGrpcClient : IUserGrpcClient
             _logger.LogWarning("User not found: {UserId}", userId);
             return null;
         }
-        catch (RpcException ex)
-        {
-            _logger.LogError(ex, "gRPC error while getting user by id: {UserId}", userId);
-            return null;
-        }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Unexpected error while getting user by id: {UserId}", userId);
+            _logger.LogError(ex, "Error while getting user by id: {UserId}", userId);
             return null;
         }
     }

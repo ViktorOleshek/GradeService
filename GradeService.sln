@@ -13,7 +13,11 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GradeService.Infrastructure
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GradeService.Persistence", "GradeService.Persistence\GradeService.Persistence.csproj", "{8AFC8A97-D29E-4278-AE93-432327C7A0DC}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared.Protos", "..\Shared\Shared.Protos\Shared.Protos.csproj", "{06FE74D3-F9B1-59F1-1A33-FBAAB7B683E9}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Shared", "Shared", "{31B29CDD-A941-410C-B2D3-3FE46E3DAD29}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared.Protos", "..\Shared\Shared.Protos\Shared.Protos.csproj", "{53851155-428B-4900-A43B-8D21DF002A0B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared.Abstractions", "..\Shared\Shared.Abstractions\Shared.Abstractions.csproj", "{51416BC7-9016-4A32-A511-08F8FC742374}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -41,15 +45,23 @@ Global
 		{8AFC8A97-D29E-4278-AE93-432327C7A0DC}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8AFC8A97-D29E-4278-AE93-432327C7A0DC}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8AFC8A97-D29E-4278-AE93-432327C7A0DC}.Release|Any CPU.Build.0 = Release|Any CPU
-		{06FE74D3-F9B1-59F1-1A33-FBAAB7B683E9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{06FE74D3-F9B1-59F1-1A33-FBAAB7B683E9}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{06FE74D3-F9B1-59F1-1A33-FBAAB7B683E9}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{06FE74D3-F9B1-59F1-1A33-FBAAB7B683E9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{53851155-428B-4900-A43B-8D21DF002A0B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{53851155-428B-4900-A43B-8D21DF002A0B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{53851155-428B-4900-A43B-8D21DF002A0B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{53851155-428B-4900-A43B-8D21DF002A0B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{51416BC7-9016-4A32-A511-08F8FC742374}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{51416BC7-9016-4A32-A511-08F8FC742374}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{51416BC7-9016-4A32-A511-08F8FC742374}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{51416BC7-9016-4A32-A511-08F8FC742374}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {D94F6D90-268B-4ADF-861D-A33341CB8FD1}
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{53851155-428B-4900-A43B-8D21DF002A0B} = {31B29CDD-A941-410C-B2D3-3FE46E3DAD29}
+		{51416BC7-9016-4A32-A511-08F8FC742374} = {31B29CDD-A941-410C-B2D3-3FE46E3DAD29}
 	EndGlobalSection
 EndGlobal

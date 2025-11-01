@@ -1,10 +1,11 @@
-﻿using GradeService.Domain.Abstraction.Services;
+using GradeService.Domain.Abstraction.Services;
 using GradeService.Domain.Options;
 using GradeService.Infrastructure.Options;
 using GradeService.Infrastructure.Services;
 using GradeService.Infrastructure.Services.GrpcServices;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using static Shared.Protos.Auth.AuthService;
 using static Shared.Protos.Course.CourseService;
 using static Shared.Protos.User.UserService;
 
@@ -45,8 +46,14 @@ public static class ServiceCollectionExtensions
             o.Address = new Uri(grpcOptions.CourseServiceUrl);
         });
 
+        services.AddGrpcClient<AuthServiceClient>(o =>
+        {
+            o.Address = new Uri("https://localhost:7001"); // AuthService HTTPS port
+        });
+
         services.AddScoped<IUserGrpcClient, UserGrpcClient>();
         services.AddScoped<ICourseGrpcClient, CourseGrpcClient>();
+        services.AddScoped<IAuthGrpcClient, AuthGrpcClient>();
     }
 
     private static void AddRabbitMq(

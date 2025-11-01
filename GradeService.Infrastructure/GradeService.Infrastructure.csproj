@@ -22,8 +22,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\GradeService.Domain\GradeService.Domain.csproj" />
+		<ProjectReference Include="..\..\Shared\Shared.Abstractions\Shared.Abstractions.csproj" />
 		<ProjectReference Include="..\..\Shared\Shared.Protos\Shared.Protos.csproj" />
+		<ProjectReference Include="..\GradeService.Domain\GradeService.Domain.csproj" />
 	</ItemGroup>
 
 </Project>

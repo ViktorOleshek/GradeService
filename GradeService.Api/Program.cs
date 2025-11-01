@@ -1,7 +1,9 @@
 using GradeService.Api.Extensions;
+using GradeService.Api.Middleware;
 using GradeService.Application.Extensions;
 using GradeService.Infrastructure.Extensions;
 using GradeService.Persistence.Extensions;
+using Shared.Protos.Auth;
 
 var builder = WebApplication.CreateBuilder(args);
 var services = builder.Services;
@@ -12,6 +14,12 @@ var configuration = builder.Configuration;
 services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 services.AddOpenApi();
+
+// Add gRPC client for AuthService
+services.AddGrpcClient<AuthService.AuthServiceClient>(options =>
+{
+    options.Address = new Uri("https://localhost:7001"); // AuthService HTTPS port
+});
 
 services.AddPersistence(configuration)
         .AddInfrastructure(configuration)
@@ -33,6 +41,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// Apply exception handling middleware
+app.UseExceptionHandling();
 
 app.UseAuthorization();
 
