@@ -24,7 +24,7 @@ services.AddGrpcClient<AuthService.AuthServiceClient>(options =>
 services.AddPersistence(configuration)
         .AddInfrastructure(configuration)
         .AddApplication()
-        .AddApi();
+        .AddApi(configuration);
 
 var app = builder.Build();
 
@@ -45,6 +45,7 @@ app.UseHttpsRedirection();
 // Apply exception handling middleware
 app.UseExceptionHandling();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
