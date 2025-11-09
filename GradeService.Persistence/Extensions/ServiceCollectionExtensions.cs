@@ -1,4 +1,4 @@
-﻿using GradeService.Domain.Abstraction.Repositories;
+using GradeService.Domain.Abstraction.Repositories;
 using GradeService.Persistence.Data;
 using GradeService.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -11,7 +11,7 @@ public static class ServiceCollectionExtensions
 {
     public static IServiceCollection AddPersistence(this IServiceCollection services, IConfiguration configuration)
     {
-        var connectionString = configuration.GetConnectionString("GradeDb");
+        var connectionString = configuration.GetConnectionString("DefaultConnection");
         if (!string.IsNullOrWhiteSpace(connectionString))
         {
             services.AddDbContext<GradeDbContext>(options => options.UseNpgsql(connectionString));
