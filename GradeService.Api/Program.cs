@@ -23,7 +23,14 @@ services.AddHealthChecks();
 // Add gRPC client for AuthService
 services.AddGrpcClient<AuthService.AuthServiceClient>(options =>
 {
-    options.Address = new Uri("https://localhost:7001"); // AuthService HTTPS port
+    options.Address = new Uri(configuration["GrpcServices:AuthServiceUrl"] ?? "https://auth:7001");
+    options.ChannelOptionsActions.Add(channelOptions =>
+    {
+        channelOptions.HttpHandler = new HttpClientHandler
+        {
+            ServerCertificateCustomValidationCallback = (message, cert, chain, errors) => true
+        };
+    });
 });
 
 services.AddPersistence(configuration)
