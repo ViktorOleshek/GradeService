@@ -39,16 +39,37 @@ public static class ServiceCollectionExtensions
         services.AddGrpcClient<UserServiceClient>(o =>
         {
             o.Address = new Uri(grpcOptions.UserServiceUrl);
+        })
+        .ConfigurePrimaryHttpMessageHandler(() =>
+        {
+            var handler = new HttpClientHandler();
+            handler.ServerCertificateCustomValidationCallback = 
+                HttpClientHandler.DangerousAcceptAnyServerCertificateValidator;
+            return handler;
         });
 
         services.AddGrpcClient<CourseServiceClient>(o =>
         {
             o.Address = new Uri(grpcOptions.CourseServiceUrl);
+        })
+        .ConfigurePrimaryHttpMessageHandler(() =>
+        {
+            var handler = new HttpClientHandler();
+            handler.ServerCertificateCustomValidationCallback = 
+                HttpClientHandler.DangerousAcceptAnyServerCertificateValidator;
+            return handler;
         });
 
         services.AddGrpcClient<AuthServiceClient>(o =>
         {
-            o.Address = new Uri("https://localhost:7001"); // AuthService HTTPS port
+            o.Address = new Uri(grpcOptions.AuthServiceUrl);
+        })
+        .ConfigurePrimaryHttpMessageHandler(() =>
+        {
+            var handler = new HttpClientHandler();
+            handler.ServerCertificateCustomValidationCallback = 
+                HttpClientHandler.DangerousAcceptAnyServerCertificateValidator;
+            return handler;
         });
 
         services.AddScoped<IUserGrpcClient, UserGrpcClient>();
